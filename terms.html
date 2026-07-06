@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service · Fireside Meal Stories</title>
+  <!-- unique typography: DM Serif Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE (same unique spacing) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f0;
+      font-family: 'Inter', sans-serif;
+      color: #2c231a;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    h1, h2, h3, h4, .serif-heading {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-top: 3rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #dacbb8;
+      padding-bottom: 0.35rem;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-top: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+      font-size: 1.1rem;
+    }
+
+    a {
+      color: #7f5d3f;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    a:hover {
+      color: #3f2c1b;
+      text-decoration: underline;
+    }
+
+    .card {
+      background: #fefcf7;
+      border: 1px solid #e5d9cb;
+      padding: 2.2rem 2rem;
+      border-radius: 24px 8px 24px 8px;
+      transition: background 0.2s;
+    }
+
+    .card:hover {
+      background: #fcf8f0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* navigation */
+    .site-nav {
+      padding: 0.75rem 0 1.5rem;
+      border-bottom: 1px solid #ded1c0;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      color: #3f2c1b;
+      border-right: 3px solid #b99f86;
+      padding-right: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 450;
+      font-size: 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #4d3827;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #7f5d3f;
+      text-decoration: none;
+    }
+
+    /* hero about */
+    .about-hero {
+      margin: 2rem 0 3.5rem;
+      padding: 2.8rem 3rem;
+      background: #efe8dd;
+      border-radius: 40px 12px 40px 12px;
+      position: relative;
+    }
+
+    .about-hero h1 {
+      font-size: 4.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .about-hero .subhead {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: #3f2c1b;
+      margin-bottom: 1.8rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .about-hero p {
+      max-width: 780px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .about-hero .hero-featured-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+      margin-top: 2rem;
+      border-top: 1px solid #cbb8a5;
+      padding-top: 1.8rem;
+    }
+
+    .about-hero .hero-featured-topics span {
+      background: #faf7f0;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4d3827;
+      border: 1px solid #cbb59b;
+    }
+
+    /* about team cards */
+    .team-card {
+      background: #fcf8f0;
+      border-left: 6px solid #b99f86;
+      padding: 1.8rem 1.8rem;
+      border-radius: 12px 20px 12px 20px;
+    }
+
+    .team-card h3 {
+      margin-top: 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .stat-item {
+      background: #fefcf7;
+      border: 1px solid #e5d9cb;
+      border-radius: 40px 8px 40px 8px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      color: #3f2c1b;
+      line-height: 1.2;
+    }
+
+    .newsletter {
+      background: #efe8dd;
+      padding: 2.8rem 2.5rem;
+      border-radius: 60px 12px 60px 12px;
+      margin-top: 3rem;
+    }
+
+    .newsletter input {
+      border: 1px solid #cbb59b;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      background: #fefcf7;
+      min-width: 260px;
+      font-size: 1rem;
+    }
+
+    .newsletter button {
+      background: #3f2c1b;
+      color: white;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .newsletter button:hover {
+      background: #5f432e;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1.5rem;
+      border-top: 2px solid #dacbb8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    /* embedded svg image placeholder */
+    .about-image-block {
+      background: #dacbb8;
+      height: 120px;
+      border-radius: 60px 8px 60px 8px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120"><rect width="300" height="120" fill="%23dacbb8"/><circle cx="60" cy="50" r="28" fill="%23b7a18b"/><circle cx="180" cy="60" r="34" fill="%239f8468"/><circle cx="250" cy="45" r="22" fill="%238a6f54"/><rect x="40" y="85" width="220" height="14" fill="%237a624a" rx="6"/></svg>');
+      background-size: cover;
+      background-position: center;
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .stat-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      h1 { font-size: 2.8rem; }
+      .about-hero { padding: 2rem 1.5rem; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; }
+      .logo { border-right: none; padding-right: 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0 0.8rem; }
+      .container { padding: 1rem 0; }
+    }
+
+    .table-wrap {
+      background: #fcf8f0;
+      border-radius: 20px 4px 20px 4px;
+      padding: 0.8rem 1.5rem 1.5rem;
+      border: 1px solid #e2d3c2;
+      margin: 2rem 0;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 0.4rem 0.5rem 0;
+      border-bottom: 2px solid #b99f86;
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+    }
+
+    td {
+      padding: 0.7rem 0.4rem 0.7rem 0;
+      border-bottom: 1px solid #ddd0c0;
+    }
+
+    .faq-item {
+      margin: 1.6rem 0;
+      padding-left: 0.5rem;
+      border-left: 4px solid #cfbeab;
+      padding-left: 1.5rem;
+    }
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'DM Serif Display', serif;
+    }
+    .checklist {
+      background: #fcf8f0;
+      padding: 1.8rem 2rem;
+      border-radius: 24px 4px 24px 4px;
+      list-style: none;
+    }
+    .checklist li::before {
+      content: "✓ ";
+      color: #7f5d3f;
+      font-weight: 700;
+    }
+    hr {
+      margin: 2.5rem 0;
+      border: 0;
+      border-top: 1px solid #ddd0c0;
+    }
+    ul, li {
+      list-style: none;
+    }
+    /* terms specific */
+    .terms-section {
+      background: #fefcf7;
+      border: 1px solid #e5d9cb;
+      border-radius: 24px 8px 24px 8px;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0;
+    }
+    .terms-section h2 {
+      margin-top: 1.5rem;
+      border-bottom: none;
+    }
+    .terms-section h2:first-of-type {
+      margin-top: 0;
+    }
+    .terms-section p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (same as homepage) -->
+  <header class="site-nav">
+    <span class="logo">Fireside Meal Stories</span>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" style="border-bottom-color: #7f5d3f;">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </ul>
+  </header>
+
+  <!-- TERMS HERO (similar to about) -->
+  <section class="about-hero">
+    <h1>Terms of service</h1>
+    <div class="subhead">Last updated: July 3, 2026</div>
+    <p>By using Fireside Meal Stories, you agree to the following terms. We keep things simple, transparent, and respectful — just like a good meal shared among friends.</p>
+    <div class="hero-featured-topics">
+      <span>📋 acceptance</span>
+      <span>⚖️ fair use</span>
+      <span>🔒 your privacy</span>
+      <span>📬 contact</span>
+    </div>
+    <!-- embedded SVG image -->
+    <div style="margin-top: 2rem; background: #dacbb8; height: 80px; border-radius: 60px 8px 60px 8px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 80%22><rect width=%22300%22 height=%2280%22 fill=%22%23dacbb8%22/><circle cx=%2250%22 cy=%2235%22 r=%2222%22 fill=%22%23b7a18b%22/><circle cx=%22150%22 cy=%2245%22 r=%2228%22 fill=%22%239f8468%22/><circle cx=%22250%22 cy=%2230%22 r=%2220%22 fill=%22%238a6f54%22/><rect x=%2270%22 y=%2260%22 width=%22160%22 height=%2212%22 fill=%22%237a624a%22 rx=%224%22/></svg>'); background-size: cover;"></div>
+  </section>
+
+  <!-- TERMS CONTENT -->
+  <div class="terms-section">
+    <h2>1. Acceptance of terms</h2>
+    <p>By accessing or using Fireside Meal Stories (the "Site"), you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree, please do not use the Site. We reserve the right to update these terms at any time; your continued use constitutes acceptance.</p>
+
+    <h2>2. Use of content</h2>
+    <p>All recipes, articles, photographs, and illustrations on this Site are protected by copyright and are the property of Fireside Meal Stories. You may print or save individual recipes for personal, non‑commercial use. Any reproduction, distribution, or commercial use without prior written consent is prohibited. We encourage sharing via social media with proper attribution.</p>
+
+    <h2>3. User contributions</h2>
+    <p>We welcome comments, recipe reviews, and guest pitches. By submitting content, you grant us a non‑exclusive, royalty‑free license to publish, edit, and promote it. You are solely responsible for your contributions and warrant that they do not infringe any third‑party rights.</p>
+
+    <h2>4. Disclaimer of warranties</h2>
+    <p>All recipes and information are provided "as is" for informational purposes. While we strive for accuracy, we do not guarantee that every recipe will turn out perfectly — cooking is an art, not a science. We are not liable for any dietary, allergic, or other adverse reactions resulting from the use of our content.</p>
+
+    <h2>5. Limitation of liability</h2>
+    <p>To the fullest extent permitted by law, Fireside Meal Stories and its contributors are not liable for any indirect, incidental, or consequential damages arising from your use of the Site or reliance on any content.</p>
+
+    <h2>6. Governing law</h2>
+    <p>These terms shall be governed by and construed in accordance with the laws of the United States, without regard to conflict of law provisions.</p>
+
+    <h2>7. Contact us</h2>
+    <p>If you have any questions about these terms, please <a href="contact.html">reach out via our contact page</a>.</p>
+  </div>
+
+  <!-- quick summary checklist -->
+  <h2>In a nutshell</h2>
+  <ul class="checklist" style="margin-bottom: 2rem;">
+    <li style="padding: 0.4rem 0;">You may use our content for personal, non‑commercial purposes.</li>
+    <li style="padding: 0.4rem 0;">We value your privacy — see our <a href="privacy.html">Privacy Policy</a>.</li>
+    <li style="padding: 0.4rem 0;">Recipes are tested but we can't guarantee every outcome.</li>
+    <li style="padding: 0.4rem 0;">We reserve the right to update these terms.</li>
+  </ul>
+
+  <!-- newsletter (same style) -->
+  <div class="newsletter">
+    <h2 style="margin-top:0; border-bottom: none;">Stay in the glow</h2>
+    <p style="max-width: 600px;">Subscribe for weekly stories, printable recipe cards, and exclusive fermentation logs.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
+      <input type="email" placeholder="your@email.com" />
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div><strong>Fireside Meal Stories</strong><br />© 2026 · crafted with fire and patience</div>
+    <div>
+      <a href="about.html">about</a> · <a href="contact.html">contact</a> · <a href="privacy.html">privacy</a> · <a href="terms.html">terms</a>
+    </div>
+    <div style="font-size:0.9rem; color:#6a5a4a;">Est. 2014 · 200+ articles</div>
+  </footer>
+</div>
+<!-- only 2 embedded svg images used: hero + category image — all inline, no external -->
+</body>
+</html>

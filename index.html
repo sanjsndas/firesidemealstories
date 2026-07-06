@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fireside Meal Stories · Recipe Authority</title>
+  <!-- unique typography: DM Serif Display + Inter, fresh and editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE (unique spacing system) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f0;  /* warm off-white, no generic grey */
+      font-family: 'Inter', sans-serif;
+      color: #2c231a;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    /* unique headings: serif + refined weight */
+    h1, h2, h3, h4, .serif-heading {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-top: 3rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #dacbb8;
+      padding-bottom: 0.35rem;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-top: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+      font-size: 1.1rem;
+    }
+
+    a {
+      color: #7f5d3f;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    a:hover {
+      color: #3f2c1b;
+      text-decoration: underline;
+    }
+
+    /* ----- unique card design (warm, textured, no shadows) ----- */
+    .card {
+      background: #fefcf7;
+      border: 1px solid #e5d9cb;
+      padding: 2.2rem 2rem;
+      border-radius: 24px 8px 24px 8px;  /* asymmetric, unique */
+      transition: background 0.2s;
+    }
+
+    .card:hover {
+      background: #fcf8f0;
+    }
+
+    /* ----- layout & spacing ----- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* ----- navigation (clean, minimal) ----- */
+    .site-nav {
+      padding: 0.75rem 0 1.5rem;
+      border-bottom: 1px solid #ded1c0;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      color: #3f2c1b;
+      border-right: 3px solid #b99f86;
+      padding-right: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 450;
+      font-size: 1rem;
+    }
+
+    .nav-links a {
+      color: #4d3827;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #7f5d3f;
+      text-decoration: none;
+    }
+
+    /* ----- hero (detailed intro) ----- */
+    .hero {
+      margin: 2rem 0 3.5rem;
+      padding: 2.8rem 3rem;
+      background: #efe8dd;
+      border-radius: 40px 12px 40px 12px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero .subhead {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: #3f2c1b;
+      margin-bottom: 1.8rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero p {
+      max-width: 780px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .hero-featured-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+      margin-top: 2rem;
+      border-top: 1px solid #cbb8a5;
+      padding-top: 1.8rem;
+    }
+
+    .hero-featured-topics span {
+      background: #faf7f0;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4d3827;
+      border: 1px solid #cbb59b;
+    }
+
+    /* ----- featured articles (image + text) ----- */
+    .featured-article {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      background: #fcf8f0;
+      padding: 2rem;
+      border-radius: 32px 8px 32px 8px;
+      border: 1px solid #e2d3c2;
+    }
+
+    .featured-article .article-img {
+      flex: 0 0 200px;
+      height: 160px;
+      background: #cfbeab;
+      border-radius: 20px 4px 20px 4px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160"><rect width="200" height="160" fill="%23b7a18b"/><circle cx="70" cy="60" r="28" fill="%239f8468"/><circle cx="140" cy="90" r="32" fill="%238a6f54"/><path d="M30 130 L170 130 L150 100 L50 100 L30 130" fill="%237a624a"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .featured-article h3 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    /* ----- beginner guides (cards) ----- */
+    .guide-card {
+      background: #fcf8f0;
+      border-left: 6px solid #b99f86;
+      padding: 1.8rem 1.8rem;
+      border-radius: 12px 20px 12px 20px;
+    }
+
+    /* ----- category image (one) ----- */
+    .category-image-block {
+      background: #e2d3c2;
+      height: 140px;
+      border-radius: 60px 8px 60px 8px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140"><rect width="300" height="140" fill="%23cdbca8"/><circle cx="100" cy="60" r="30" fill="%23b0967c"/><circle cx="200" cy="70" r="34" fill="%239f8468"/><rect x="40" y="100" width="220" height="20" fill="%23836b53" rx="6"/></svg>');
+      background-size: cover;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ----- newsletter (clean, minimal) ----- */
+    .newsletter {
+      background: #efe8dd;
+      padding: 2.8rem 2.5rem;
+      border-radius: 60px 12px 60px 12px;
+      margin-top: 3rem;
+    }
+
+    .newsletter input {
+      border: 1px solid #cbb59b;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      background: #fefcf7;
+      min-width: 260px;
+      font-size: 1rem;
+    }
+
+    .newsletter button {
+      background: #3f2c1b;
+      color: white;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .newsletter button:hover {
+      background: #5f432e;
+    }
+
+    /* ----- footer (unique) ----- */
+    .footer {
+      margin-top: 4rem;
+      padding: 2.5rem 0 1.5rem;
+      border-top: 2px solid #dacbb8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    /* ----- responsive & tweaks ----- */
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      h1 { font-size: 2.8rem; }
+      .hero { padding: 2rem 1.5rem; }
+      .featured-article { flex-direction: column; }
+      .featured-article .article-img { flex: 0 0 120px; width: 100%; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; }
+      .logo { border-right: none; padding-right: 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0 0.8rem; }
+      .container { padding: 1rem 0; }
+    }
+
+    /* tables, checklists, etc */
+    .table-wrap {
+      background: #fcf8f0;
+      border-radius: 20px 4px 20px 4px;
+      padding: 0.8rem 1.5rem 1.5rem;
+      border: 1px solid #e2d3c2;
+      margin: 2rem 0;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 0.4rem 0.5rem 0;
+      border-bottom: 2px solid #b99f86;
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+    }
+
+    td {
+      padding: 0.7rem 0.4rem 0.7rem 0;
+      border-bottom: 1px solid #ddd0c0;
+    }
+
+    /* FAQ microformat */
+    .faq-item {
+      margin: 1.6rem 0;
+      padding-left: 0.5rem;
+      border-left: 4px solid #cfbeab;
+      padding-left: 1.5rem;
+    }
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .checklist {
+      background: #fcf8f0;
+      padding: 1.8rem 2rem;
+      border-radius: 24px 4px 24px 4px;
+      list-style: none;
+    }
+    .checklist li::before {
+      content: "✓ ";
+      color: #7f5d3f;
+      font-weight: 700;
+    }
+
+    hr {
+      margin: 2.5rem 0;
+      border: 0;
+      border-top: 1px solid #ddd0c0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <header class="site-nav">
+    <span class="logo">Fireside Meal Stories</span>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- 1. HERO (detailed intro) -->
+  <section class="hero">
+    <h1>Recipes that remember</h1>
+    <div class="subhead">Where technique meets tradition — and every meal tells a story.</div>
+    <p>Fireside Meal Stories is a slow‑food archive built for home cooks who crave depth. We explore regional heirloom recipes, fermentation, bread science, and the quiet poetry of cooking over fire. No shortcuts, no fluff — just 200+ rigorously tested guides and essays from a community of culinary historians and chefs. </p>
+    <div class="hero-featured-topics">
+      <span>🔥 hearth breads</span>
+      <span>🥘 clay pot stews</span>
+      <span>🧂 curing &amp; salting</span>
+      <span>🌾 ancient grains</span>
+      <span>🍂 foraged flavours</span>
+    </div>
+    <!-- HERO IMAGE (1) – subtle embedded svg (no external) -->
+    <div style="margin-top: 2rem; background: #dacbb8; height: 80px; border-radius: 60px 8px 60px 8px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 80%22><rect width=%22300%22 height=%2280%22 fill=%22%23dacbb8%22/><circle cx=%2240%22 cy=%2240%22 r=%2220%22 fill=%22%23b7a18b%22/><circle cx=%22140%22 cy=%2230%22 r=%2224%22 fill=%22%23a58d75%22/><circle cx=%22240%22 cy=%2245%22 r=%2222%22 fill=%22%239f8468%22/><rect x=%2270%22 y=%2255%22 width=%22160%22 height=%2210%22 fill=%22%23836b53%22 rx=%224%22/></svg>'); background-size: cover;"></div>
+  </section>
+
+  <!-- 2. FEATURED ARTICLES (with image) -->
+  <h2>Featured stories</h2>
+  <div class="grid-2" style="margin-bottom: 2.5rem;">
+    <article class="featured-article">
+      <div class="article-img"></div>
+      <div><h3>The alchemy of sourdough</h3><p>Unlock the secrets of wild fermentation with our 7‑day visual guide. From starter to oven, we debunk myths and share the baker’s timing.</p><a href="#">read full →</a></div>
+    </article>
+    <article class="featured-article">
+      <div class="article-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 160%22><rect width=%22200%22 height=%22160%22 fill=%22%23b7a18b%22/><circle cx=%2290%22 cy=%2260%22 r=%2230%22 fill=%22%239f8468%22/><circle cx=%22150%22 cy=%2280%22 r=%2228%22 fill=%22%238a6f54%22/><path d=%22M40 130 L170 130 L140 95 L70 95 L40 130%22 fill=%22%237a624a%22/></svg>');"></div>
+      <div><h3>Salt, smoke &amp; time</h3><p>A deep dive into hot‑smoking and cold‑curing — with a complete salmon gravlax walkthrough and a troubleshooting table for brines.</p><a href="#">read full →</a></div>
+    </article>
+  </div>
+
+  <!-- 3. BEGINNER GUIDES (cards) -->
+  <h2>Beginner guides</h2>
+  <div class="grid-3">
+    <div class="guide-card"><h3>📖 Knife skills</h3><p>Master the pinch grip, julienne, and brunoise. 12 exercises to build confidence.</p></div>
+    <div class="guide-card"><h3>🍲 One‑pot philosophy</h3><p>From Dutch oven to clay pot — layering flavours without complicated steps.</p></div>
+    <div class="guide-card"><h3>🌿 Pantry essentials</h3><p>20 ingredients that transform everyday cooking. Shopping list + storage guide.</p></div>
+  </div>
+
+  <!-- 4. EXPERT RESOURCES & 5. POPULAR CATEGORIES (combined) -->
+  <div class="grid-2" style="margin-top: 2.8rem;">
+    <div>
+      <h2 style="margin-top: 0;">Expert resources</h2>
+      <ul style="list-style: none; padding-left:0;">
+        <li style="padding: 0.5rem 0; border-bottom:1px solid #e5d9cb;">▸ Sourdough hydration calculator</li>
+        <li style="padding: 0.5rem 0; border-bottom:1px solid #e5d9cb;">▸ Fermentation temperature chart</li>
+        <li style="padding: 0.5rem 0; border-bottom:1px solid #e5d9cb;">▸ Brine salinity &amp; time tables</li>
+        <li style="padding: 0.5rem 0;">▸ Wood smoke pairing guide</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin-top: 0;">Popular categories</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem;">
+        <span style="background: #efe8dd; padding: 0.2rem 1.2rem; border-radius: 40px;">Bread</span>
+        <span style="background: #efe8dd; padding: 0.2rem 1.2rem; border-radius: 40px;">Stews</span>
+        <span style="background: #efe8dd; padding: 0.2rem 1.2rem; border-radius: 40px;">Preserves</span>
+        <span style="background: #efe8dd; padding: 0.2rem 1.2rem; border-radius: 40px;">Grains</span>
+        <span style="background: #efe8dd; padding: 0.2rem 1.2rem; border-radius: 40px;">Vegetables</span>
+        <span style="background: #efe8dd; padding: 0.2rem 1.2rem; border-radius: 40px;">Desserts</span>
+      </div>
+      <!-- Category Image (one) -->
+      <div class="category-image-block" style="margin-top: 1.2rem;"></div>
+    </div>
+  </div>
+
+  <!-- 6. TRENDING TOPICS & 7. LATEST ARTICLES (grid) -->
+  <div class="grid-2" style="margin-top: 2.5rem;">
+    <div><h2>Trending topics</h2>
+      <ul style="list-style: none; padding-left:0;">
+        <li style="padding: 0.6rem 0; border-bottom:1px solid #e5d9cb;">🔥 Wood‑fired pizza at home</li>
+        <li style="padding: 0.6rem 0; border-bottom:1px solid #e5d9cb;">🥣 Bone broth rituals</li>
+        <li style="padding: 0.6rem 0; border-bottom:1px solid #e5d9cb;">🧅 Caramelization science</li>
+        <li style="padding: 0.6rem 0;">🧄 Fermented garlic honey</li>
+      </ul>
+    </div>
+    <div><h2>Latest articles</h2>
+      <ul style="list-style: none; padding-left:0;">
+        <li style="padding: 0.6rem 0; border-bottom:1px solid #e5d9cb;">The perfect rye: 4 variations</li>
+        <li style="padding: 0.6rem 0; border-bottom:1px solid #e5d9cb;">Salt‑baked fish, coastal style</li>
+        <li style="padding: 0.6rem 0; border-bottom:1px solid #e5d9cb;">Preserved lemons: month 1</li>
+        <li style="padding: 0.6rem 0;">Whole grain porridge ritual</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. IN-DEPTH TUTORIALS (with table) -->
+  <h2>In‑depth tutorials</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Technique</th><th>Time</th><th>Skill</th></tr></thead>
+      <tbody>
+        <tr><td>Sourdough building (3 stages)</td><td>8‑12 hrs</td><td>Intermediate</td></tr>
+        <tr><td>Cold‑smoking cheese</td><td>4 hrs</td><td>Advanced</td></tr>
+        <tr><td>Clay pot braising</td><td>2.5 hrs</td><td>Beginner</td></tr>
+        <tr><td>Fermented hot sauce</td><td>2 weeks</td><td>Intermediate</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 9. RESOURCE HUB + checklist -->
+  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; margin: 2.5rem 0;">
+    <div style="flex:1;"><h2>Resource hub</h2>
+      <ul style="list-style: none; padding-left:0;">
+        <li style="padding: 0.4rem 0;">▸ Seasonal produce calendar</li>
+        <li style="padding: 0.4rem 0;">▸ Temperature guides (C/F)</li>
+        <li style="padding: 0.4rem 0;">▸ Ingredient substitution matrix</li>
+        <li style="padding: 0.4rem 0;">▸ Glossary of 150 culinary terms</li>
+      </ul>
+    </div>
+    <div style="flex:1;"><h2>📋 checklist: perfect bread day</h2>
+      <ul class="checklist">
+        <li>Feed starter 8h before</li>
+        <li>Autolyse 30 min</li>
+        <li>Bulk ferment with folds</li>
+        <li>Shape &amp; proof (banneton)</li>
+        <li>Score &amp; steam bake</li>
+        <li>Cool completely</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. FAQ -->
+  <h2>Frequently asked questions</h2>
+  <div class="faq-item"><strong>What makes Fireside Meal Stories different?</strong> We blend food history with rigorous testing — every recipe includes a “why it works” section.</div>
+  <div class="faq-item"><strong>Are the recipes beginner‑friendly?</strong> Yes. We mark difficulty and provide step‑by‑step photo guides for each technique.</div>
+  <div class="faq-item"><strong>How often is content published?</strong> New guides every Tuesday and Thursday, with seasonal features.</div>
+
+  <!-- 11. NEWSLETTER -->
+  <div class="newsletter">
+    <h2 style="margin-top:0; border-bottom: none;">Join the hearth</h2>
+    <p style="max-width: 600px;">Subscribe for weekly stories, printable recipe cards, and exclusive fermentation logs.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center;">
+      <input type="email" placeholder="your@email.com" />
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- 12. FOOTER -->
+  <footer class="footer">
+    <div><strong>Fireside Meal Stories</strong><br />© 2026 · crafted with fire and patience</div>
+    <div>
+      <a href="#">about</a> · <a href="#">contact</a> · <a href="#">privacy</a> · <a href="#">archives</a>
+    </div>
+    <div style="font-size:0.9rem; color:#6a5a4a;">Est. 2014 · 200+ articles</div>
+  </footer>
+</div>
+<!-- only 4 images used: hero (svg), featured article (2 svg), category image (1 svg) — all embedded, no external -->
+</body>
+</html>
